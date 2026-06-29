@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
 import axios from 'axios';
+import SEO from '../components/SEO';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5957';
 
@@ -131,6 +132,11 @@ export default function UploadResume() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-16">
+      <SEO 
+        title="Upload Resume & Get AI Feedback"
+        description="Optimize your CV with instant AI matching. Upload your resume to get keyword analysis, skill gap scores, and direct job recommendations."
+        keywords="upload resume, AI resume screening, candidate application, resume matching, CV optimization"
+      />
       <div className="w-full max-w-lg mb-4 flex justify-start">
         <button 
           onClick={() => navigate(-1)}

@@ -1,8 +1,10 @@
 import { SignIn } from '@clerk/clerk-react';
+import SEO from '../components/SEO';
 
 export default function SignInPage() {
   return (
     <div className="min-h-screen flex items-center justify-center py-32 bg-[var(--color-bg)] relative overflow-hidden">
+      <SEO title="Sign In" noIndex={true} />
       <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-accent)]/5 to-transparent pointer-events-none"></div>
       <div className="w-full max-w-md animate-fade-in-up relative z-10 px-6">
         <SignIn 

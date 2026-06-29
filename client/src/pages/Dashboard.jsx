@@ -17,6 +17,7 @@ import {
   Filter
 } from 'lucide-react';
 import { useUser, useAuth } from '@clerk/clerk-react';
+import SEO from '../components/SEO';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5957';
 
@@ -204,6 +205,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex min-h-screen pt-24 bg-[var(--color-bg)]">
+      <SEO title="User Dashboard" noIndex={true} />
       {/* SIDE NAV */}
       <aside className="w-80 hidden lg:flex flex-col p-6 sticky top-24 h-[calc(100vh-6rem)]">
         <div className="glass-premium rounded-[2.5rem] flex flex-col h-full border-[var(--color-border)] shadow-xl overflow-hidden">

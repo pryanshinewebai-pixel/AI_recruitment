@@ -10,6 +10,7 @@ import {
   TrendingUp,
   Bookmark
 } from 'lucide-react';
+import SEO from '../components/SEO';
 
 export default function Jobs() {
   const [jobs, setJobs] = useState([]);
@@ -28,8 +29,50 @@ export default function Jobs() {
       });
   }, []);
 
+  const jobsSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "numberOfItems": jobs.length,
+    "itemListElement": jobs.map((job, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "JobPosting",
+        "title": job.title,
+        "hiringOrganization": {
+          "@type": "Organization",
+          "name": job.company
+        },
+        "jobLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": job.location
+          }
+        },
+        "employmentType": job.type,
+        "datePosted": job.createdAt,
+        "baseSalary": job.salaryRange ? {
+          "@type": "MonetaryAmount",
+          "currency": "USD",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": job.salaryRange,
+            "unitText": "YEAR"
+          }
+        } : undefined
+      }
+    }))
+  };
+
   return (
     <div className="min-h-screen pt-32 px-6 pb-20">
+      <SEO 
+        title="Explore Tech & Corporate Jobs | HireVision Careers"
+        description="Find remote, hybrid, and full-time positions curated by HireVision's AI match profile. Discover top engineering, healthcare, corporate, and education roles."
+        keywords="careers, jobs, AI matching, tech jobs, healthcare hiring, corporate hiring, remote work, developer jobs"
+        schema={jobs.length > 0 ? jobsSchema : undefined}
+      />
       <div className="max-w-7xl mx-auto grid lg:grid-cols-4 gap-12">
         {/* FILTERS SIDEBAR */}
         <aside className="lg:col-span-1 space-y-10 hidden lg:block">

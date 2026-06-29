@@ -24,6 +24,7 @@ import {
 import * as THREE from 'three';
 import RadialOrbitalTimeline from '../components/ui/radial-orbital-timeline';
 import { CinematicFooter } from '../components/ui/motion-footer';
+import SEO from '../components/SEO';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -802,8 +803,35 @@ export default function ModernLandingPage() {
     return <Navigate to="/dashboard" replace />;
   }
 
+  const mainSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "HireVision",
+      "url": typeof window !== 'undefined' ? window.location.origin : 'https://hirevision.com',
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": `${typeof window !== 'undefined' ? window.location.origin : 'https://hirevision.com'}/jobs?q={search_term_string}`,
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "HireVision",
+      "url": typeof window !== 'undefined' ? window.location.origin : 'https://hirevision.com',
+      "logo": `${typeof window !== 'undefined' ? window.location.origin : 'https://hirevision.com'}/logo.png`,
+      "description": "HireVision is an AI-powered recruitment platform designed to help teams review resumes, match scores, and move candidates through structured hiring workflows."
+    }
+  ];
+
   return (
     <main className="min-h-screen bg-white text-zinc-950">
+      <SEO 
+        title="Hiring Made Simple | AI Recruitment Platform"
+        description="Manage job applications, screen resumes, and move candidates through interviews with HireVision, the premier AI-powered recruitment and hiring board platform."
+        schema={mainSchema}
+      />
       <section
         ref={heroRef}
         className="relative flex min-h-screen w-full items-center overflow-hidden px-6 sm:px-10"

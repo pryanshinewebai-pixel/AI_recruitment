@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '@clerk/clerk-react';
+import SEO from '../components/SEO';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5957';
 
@@ -498,6 +499,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen px-4 py-12 max-w-7xl mx-auto">
+      <SEO title="Admin Dashboard" noIndex={true} />
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>

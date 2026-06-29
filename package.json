@@ -1,5 +1,14 @@
 {
+  "name": "ai-recruitment",
+  "version": "1.0.0",
+  "scripts": {
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev": "npx concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "build": "npm run build --prefix client"
+  },
   "dependencies": {
+    "concurrently": "^8.2.2",
     "mongodb": "^7.1.1"
   }
 }

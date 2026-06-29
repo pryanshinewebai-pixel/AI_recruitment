@@ -13,10 +13,16 @@ import {
   LineChart 
 } from 'lucide-react';
 import { GlowCard } from '../components/UI/spotlight-card';
+import SEO from '../components/SEO';
 
 export default function PrepareInterview() {
   return (
     <div className="pt-24 space-y-32">
+      <SEO 
+        title="AI Interview Preparation & Practice"
+        description="Practice behavioral and technical interview questions with HireVision's AI Coaching Engine. Get real-time speech cadence, keyword optimization, and confidence feedback."
+        keywords="interview preparation, mock interview, AI interviewer, behavioral questions, technical questions, speech feedback"
+      />
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[80vh] flex items-center justify-center py-24 px-6 overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[var(--color-accent)]/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/4 animate-pulse"></div>
