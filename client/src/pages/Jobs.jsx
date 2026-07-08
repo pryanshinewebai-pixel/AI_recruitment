@@ -8,13 +8,15 @@ import {
   Filter, 
   ChevronRight,
   TrendingUp,
-  Bookmark
+  Bookmark,
+  X
 } from 'lucide-react';
 import SEO from '../components/SEO';
 
 export default function Jobs() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   useEffect(() => {
     fetch('http://localhost:5957/api/jobs')
@@ -39,22 +41,35 @@ export default function Jobs() {
       "item": {
         "@type": "JobPosting",
         "title": job.title,
+        "description": job.description || `${job.title} position at ${job.company}`,
+        "identifier": {
+          "@type": "PropertyValue",
+          "name": job.company,
+          "value": job._id
+        },
         "hiringOrganization": {
           "@type": "Organization",
-          "name": job.company
+          "name": job.company,
+          "sameAs": job.companyWebsite || undefined
         },
-        "jobLocation": {
+        "jobLocation": job.location?.toLowerCase().includes('remote') ? {
+          "@type": "Place",
+          "address": { "@type": "PostalAddress", "addressCountry": "IN" }
+        } : {
           "@type": "Place",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": job.location
           }
         },
-        "employmentType": job.type,
-        "datePosted": job.createdAt,
+        "jobLocationType": job.location?.toLowerCase().includes('remote') ? "TELECOMMUTE" : undefined,
+        "employmentType": job.type?.toUpperCase().replace('-', '_') || "FULL_TIME",
+        "datePosted": job.createdAt ? new Date(job.createdAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+        "validThrough": new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        "directApply": true,
         "baseSalary": job.salaryRange ? {
           "@type": "MonetaryAmount",
-          "currency": "USD",
+          "currency": "INR",
           "value": {
             "@type": "QuantitativeValue",
             "value": job.salaryRange,
@@ -66,15 +81,37 @@ export default function Jobs() {
   };
 
   return (
-    <div className="min-h-screen pt-32 px-6 pb-20">
+    <div className="min-h-screen pt-28 md:pt-32 px-4 sm:px-6 pb-20">
       <SEO 
         title="Explore Tech & Corporate Jobs | HireVision Careers"
         description="Find remote, hybrid, and full-time positions curated by HireVision's AI match profile. Discover top engineering, healthcare, corporate, and education roles."
         keywords="careers, jobs, AI matching, tech jobs, healthcare hiring, corporate hiring, remote work, developer jobs"
+        url="/jobs"
         schema={jobs.length > 0 ? jobsSchema : undefined}
       />
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-4 gap-12">
-        {/* FILTERS SIDEBAR */}
+      
+      {/* Page Title / Heading Header */}
+      <div className="max-w-7xl mx-auto mb-10 text-left">
+         <h1 className="text-3xl md:text-5xl font-display font-bold text-[var(--color-heading)] tracking-tight italic">
+            Explore <span className="text-[var(--color-accent)]">Tech & Corporate Jobs</span>
+         </h1>
+         <p className="text-sm text-[var(--color-text-muted)] mt-2 font-medium opacity-70">
+            Find remote, hybrid, and full-time positions curated by HireVision's AI match profile.
+         </p>
+      </div>
+
+      {/* Mobile Filters Toggle Button */}
+      <div className="max-w-7xl mx-auto lg:hidden mb-6">
+         <button 
+           onClick={() => setShowMobileFilters(true)}
+           className="w-full btn-secondary py-3.5 px-6 text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-3 bg-[var(--color-surface-2)] border-[var(--color-border)] rounded-2xl min-h-[44px]"
+         >
+           <Filter className="w-4 h-4 text-[var(--color-accent)]" /> Filter Results
+         </button>
+      </div>
+
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-4 gap-8 lg:gap-12">
+        {/* FILTERS SIDEBAR (Desktop Only) */}
         <aside className="lg:col-span-1 space-y-10 hidden lg:block">
            <div className="card-premium space-y-10 glass-premium p-8">
               <div className="flex items-center justify-between">
@@ -128,37 +165,37 @@ export default function Jobs() {
               <Sparkles className="w-8 h-8 text-[var(--color-accent)] mb-6 animate-sparkle" />
               <h3 className="text-[var(--color-heading)] font-bold text-lg mb-3 tracking-tight italic">AI Intelligence Active</h3>
               <p className="text-xs font-semibold text-[var(--color-text-muted)] leading-relaxed mb-6 opacity-80">Jobs are currently prioritized based on your "Senior Architect" profile.</p>
-              <button className="w-full py-3 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl text-[10px] text-[var(--color-heading)] font-black tracking-[0.2em] uppercase hover:bg-[var(--color-border)] transition-all">Switch Profile</button>
+              <button className="w-full py-3 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl text-[10px] text-[var(--color-heading)] font-black tracking-[0.2em] uppercase hover:bg-[var(--color-border)] transition-all min-h-[44px]">Switch Profile</button>
            </div>
         </aside>
 
         {/* JOBS LIST FEED */}
-        <main className="lg:col-span-3 space-y-10">
+        <main className="lg:col-span-3 space-y-8 md:space-y-10">
            {/* SEARCH BAR */}
-           <div className="card-premium glass-premium p-4 flex flex-col md:flex-row gap-4 items-center shadow-xl">
+           <div className="card-premium glass-premium p-4 md:p-6 flex flex-col md:flex-row gap-4 items-center shadow-xl">
               <div className="flex-grow relative w-full">
                  <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]" />
                  <input 
                    type="text" 
                    placeholder="Search roles, companies, or tech stack..." 
-                   className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-2xl py-4 pl-14 pr-6 text-sm font-semibold text-[var(--color-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all placeholder:font-medium placeholder:italic"
+                   className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-2xl py-4 pl-14 pr-6 text-base md:text-sm font-semibold text-[var(--color-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all placeholder:font-medium placeholder:italic"
                  />
               </div>
-              <div className="flex items-center gap-4 w-full md:w-auto">
-                 <div className="relative flex-grow md:flex-grow-0 md:w-56">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full md:w-auto">
+                 <div className="relative flex-grow md:w-56">
                     <MapPin className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]" />
                     <input 
                       type="text" 
                       placeholder="Global / Remote" 
-                      className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-2xl py-4 pl-14 pr-6 text-sm font-semibold text-[var(--color-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all"
+                      className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-2xl py-4 pl-14 pr-6 text-base md:text-sm font-semibold text-[var(--color-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all"
                     />
                  </div>
-                 <button className="btn-primary py-4 px-10 text-xs font-black uppercase tracking-widest shadow-lg shadow-blue-500/20">Find</button>
+                 <button className="btn-primary py-4 px-10 text-xs font-black uppercase tracking-widest shadow-lg shadow-blue-500/20 w-full sm:w-auto min-h-[44px] flex items-center justify-center">Find</button>
               </div>
            </div>
 
            {/* JOB CARDS */}
-           <div className="space-y-8 animate-fade-in">
+           <div className="space-y-6 md:space-y-8 animate-fade-in">
                {loading ? (
                  <div className="flex flex-col items-center justify-center py-20 animate-pulse">
                     <div className="w-12 h-12 rounded-full border-4 border-[var(--color-accent)] border-t-transparent animate-spin mb-4"></div>
@@ -170,53 +207,53 @@ export default function Jobs() {
                     <p className="text-[var(--color-text-muted)] font-bold italic">No positions found matching your current filters.</p>
                  </div>
                ) : jobs.map((job) => (
-                 <div key={job._id} className="card-premium group relative overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-[var(--color-accent)]/5">
-                    <div className="absolute top-0 right-0 py-2 px-6 bg-[var(--color-accent)]/10 text-[var(--color-accent)] text-[10px] font-black tracking-[0.2em] rounded-bl-3xl border-l border-b border-[var(--color-accent)]/10">
+                 <div key={job._id} className="card-premium group relative overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-[var(--color-accent)]/5 p-6 md:p-8">
+                    <div className="absolute top-0 right-0 py-2 px-5 bg-[var(--color-accent)]/10 text-[var(--color-accent)] text-[9px] font-black tracking-[0.2em] rounded-bl-2xl border-l border-b border-[var(--color-accent)]/10">
                        {Math.floor(Math.random() * 15 + 85)}% AI FIT
                     </div>
                     
-                    <div className="flex flex-col xl:flex-row justify-between gap-10">
-                       <div className="flex gap-8 flex-grow">
-                          <div className="w-20 h-20 bg-[var(--color-surface-2)] rounded-[2rem] border border-[var(--color-border)] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-sm relative pt-1 ring-1 ring-black/[0.02]">
-                             <span className="text-3xl font-black text-[var(--color-accent)] italic opacity-30">{job.company?.[0] || 'C'}</span>
+                    <div className="flex flex-col xl:flex-row justify-between gap-6 md:gap-10">
+                       <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 flex-grow">
+                          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[var(--color-surface-2)] rounded-[1.5rem] sm:rounded-[2rem] border border-[var(--color-border)] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-sm relative pt-1 ring-1 ring-black/[0.02]">
+                             <span className="text-2xl sm:text-3xl font-black text-[var(--color-accent)] italic opacity-30">{job.company?.[0] || 'C'}</span>
                           </div>
                           
                           <div className="space-y-4 pt-1">
                              <div className="space-y-1">
-                                <h3 className="text-2xl font-display font-black text-[var(--color-heading)] group-hover:text-[var(--color-accent)] transition-colors tracking-tighter leading-tight">{job.title}</h3>
+                                <h3 className="text-xl sm:text-2xl font-display font-black text-[var(--color-heading)] group-hover:text-[var(--color-accent)] transition-colors tracking-tighter leading-tight">{job.title}</h3>
                                 <p className="text-[var(--color-accent)] text-sm font-black italic tracking-tight opacity-90">{job.company}</p>
                              </div>
                              
-                             <div className="flex flex-wrap gap-6 text-[10px] font-black uppercase tracking-widest text-[var(--color-text-muted)]">
+                             <div className="flex flex-wrap gap-4 sm:gap-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-[var(--color-text-muted)]">
                                 <div className="flex items-center gap-2 group/info">
-                                   <MapPin className="w-4 h-4 text-[var(--color-accent)] group-hover/info:scale-110 transition-transform" />
+                                   <MapPin className="w-3.5 h-3.5 text-[var(--color-accent)] group-hover/info:scale-110 transition-transform" />
                                    <span>{job.location}</span>
                                 </div>
                                 <div className="flex items-center gap-2 group/info">
-                                   <Briefcase className="w-4 h-4 text-purple-400 group-hover/info:scale-110 transition-transform" />
+                                   <Briefcase className="w-3.5 h-3.5 text-purple-400 group-hover/info:scale-110 transition-transform" />
                                    <span>{job.type}</span>
                                 </div>
                                 <div className="flex items-center gap-2 group/info">
-                                   <Clock className="w-4 h-4 text-cyan-400 group-hover/info:scale-110 transition-transform" />
+                                   <Clock className="w-3.5 h-3.5 text-cyan-400 group-hover/info:scale-110 transition-transform" />
                                    <span>{new Date(job.createdAt).toLocaleDateString() || 'Recently'}</span>
                                 </div>
                              </div>
                           </div>
                        </div>
 
-                       <div className="flex flex-col justify-between items-end gap-10 xl:min-w-[280px]">
-                          <div className="text-right space-y-1.5">
-                             <p className="text-xl font-display font-bold text-[var(--color-heading)] tracking-tight leading-none">${job.salaryRange || 'Competitive'}</p>
-                             <div className="flex items-center justify-end gap-2 text-[var(--color-success)] opacity-80">
+                       <div className="flex flex-col justify-between items-start xl:items-end gap-6 xl:gap-10 xl:min-w-[280px] w-full xl:w-auto border-t border-[var(--color-border)] xl:border-0 pt-4 xl:pt-0">
+                          <div className="text-left xl:text-right space-y-1.5 w-full">
+                             <p className="text-lg sm:text-xl font-display font-bold text-[var(--color-heading)] tracking-tight leading-none">${job.salaryRange || 'Competitive'}</p>
+                             <div className="flex items-center justify-start xl:justify-end gap-2 text-[var(--color-success)] opacity-80 mt-1">
                                 <TrendingUp className="w-3.5 h-3.5" />
                                 <span className="text-[9px] font-black uppercase tracking-[0.2em]">Top Percentile</span>
                              </div>
                           </div>
                           <div className="flex items-center gap-4 w-full">
-                             <button className="w-14 h-14 bg-[var(--color-surface-2)] rounded-2xl border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-red-500 hover:border-red-500/20 active:scale-90 transition-all flex items-center justify-center shrink-0">
-                                <Bookmark className="w-6 h-6" />
+                             <button className="w-12 h-12 sm:w-14 sm:h-14 bg-[var(--color-surface-2)] rounded-2xl border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-red-500 hover:border-red-500/20 active:scale-90 transition-all flex items-center justify-center shrink-0 min-h-[44px]">
+                                <Bookmark className="w-5.5 h-5.5" />
                              </button>
-                             <button className="btn-primary py-4 px-10 text-xs font-black tracking-widest uppercase flex-grow">Analyze & Apply</button>
+                             <button className="btn-primary py-3 sm:py-4 px-6 sm:px-10 text-xs font-black tracking-widest uppercase flex-grow min-h-[44px] flex items-center justify-center">Analyze & Apply</button>
                           </div>
                        </div>
                     </div>
@@ -225,24 +262,98 @@ export default function Jobs() {
            </div>
 
            {/* PAGINATION */}
-           <div className="flex items-center justify-center gap-6 pt-12">
-              <button className="w-12 h-12 glass-premium rounded-2xl text-[var(--color-text-muted)] hover:text-[var(--color-heading)] hover:border-[var(--color-accent)]/30 transition-all active:scale-90 flex items-center justify-center">
-                 <ChevronRight className="w-5 h-5 rotate-180" />
+           <div className="flex items-center justify-center gap-3 sm:gap-6 pt-12">
+              <button className="w-10 h-10 sm:w-12 sm:h-12 glass-premium rounded-2xl text-[var(--color-text-muted)] hover:text-[var(--color-heading)] hover:border-[var(--color-accent)]/30 transition-all active:scale-90 flex items-center justify-center min-h-[40px]">
+                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 rotate-180" />
               </button>
-              <div className="flex gap-3">
+              <div className="flex gap-2 sm:gap-3">
                  {[1, 2, 3].map((n) => (
-                   <button key={n} className={`w-12 h-12 rounded-2xl font-black text-xs transition-all active:scale-95
+                   <button key={n} className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl font-black text-xs transition-all active:scale-95 min-h-[40px]
                      ${n === 1 ? 'bg-[var(--color-accent)] text-white shadow-lg shadow-blue-500/20' : 'glass-premium text-[var(--color-text-muted)] hover:text-[var(--color-heading)]'}`}>
                      {n}
                    </button>
                  ))}
               </div>
-              <button className="w-12 h-12 glass-premium rounded-2xl text-[var(--color-text-muted)] hover:text-[var(--color-heading)] hover:border-[var(--color-accent)]/30 transition-all active:scale-90 flex items-center justify-center">
-                 <ChevronRight className="w-5 h-5" />
+              <button className="w-10 h-10 sm:w-12 sm:h-12 glass-premium rounded-2xl text-[var(--color-text-muted)] hover:text-[var(--color-heading)] hover:border-[var(--color-accent)]/30 transition-all active:scale-90 flex items-center justify-center min-h-[40px]">
+                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
            </div>
         </main>
       </div>
+
+      {/* MOBILE FILTERS DRAWER */}
+      {showMobileFilters && (
+         <div className="fixed inset-0 z-[200] flex items-center justify-end bg-black/60 backdrop-blur-sm lg:hidden">
+            <div className="w-full max-w-[300px] h-full bg-[var(--color-bg)] border-l border-[var(--color-border)] p-6 overflow-y-auto flex flex-col justify-between shadow-2xl">
+               <div className="space-y-8">
+                  <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
+                     <h2 className="text-[var(--color-heading)] font-display font-black text-xl tracking-tight">Filters</h2>
+                     <button 
+                       onClick={() => setShowMobileFilters(false)}
+                       className="text-[var(--color-text-muted)] hover:text-white p-2"
+                     >
+                       <X className="w-5 h-5" />
+                     </button>
+                  </div>
+                  
+                  <div className="space-y-8">
+                     <div>
+                        <label className="text-[10px] font-black text-[var(--color-text-muted)] uppercase tracking-[0.3em] block mb-4">Job Type</label>
+                        <div className="space-y-4">
+                           {['Full-time', 'Contract', 'Remote', 'Freelance'].map((type) => (
+                             <label key={type} className="flex items-center gap-4 cursor-pointer group">
+                                <div className="w-5 h-5 rounded-lg border border-[var(--color-border)] flex items-center justify-center group-hover:border-[var(--color-accent)]/50 transition-all bg-[var(--color-surface-2)]">
+                                   <div className="w-2 h-2 rounded-sm bg-[var(--color-accent)] opacity-0 group-hover:opacity-20"></div>
+                                </div>
+                                <span className="text-sm font-semibold text-[var(--color-text-muted)]">{type}</span>
+                             </label>
+                           ))}
+                        </div>
+                     </div>
+
+                     <div>
+                        <label className="text-[10px] font-black text-[var(--color-text-muted)] uppercase tracking-[0.3em] block mb-4">Experience Level</label>
+                        <div className="space-y-4">
+                           {['Junior', 'Mid-Level', 'Senior', 'Lead'].map((level) => (
+                             <label key={level} className="flex items-center gap-4 cursor-pointer group">
+                                <div className="w-5 h-5 rounded-lg border border-[var(--color-border)] flex items-center justify-center group-hover:border-[var(--color-accent)]/50 transition-all bg-[var(--color-surface-2)]">
+                                </div>
+                                <span className="text-sm font-semibold text-[var(--color-text-muted)]">{level}</span>
+                             </label>
+                           ))}
+                        </div>
+                     </div>
+
+                     <div>
+                        <label className="text-[10px] font-black text-[var(--color-text-muted)] uppercase tracking-[0.3em] block mb-4">Salary Range</label>
+                        <div className="pt-2">
+                           <input type="range" className="w-full h-1.5 bg-[var(--color-border)] rounded-full appearance-none cursor-pointer accent-[var(--color-accent)]" />
+                           <div className="flex justify-between mt-3 text-[var(--color-text-muted)] font-black text-[10px] tracking-widest">
+                              <span>$50K</span>
+                              <span>$300K+</span>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <div className="pt-6 border-t border-[var(--color-border)] mt-8 flex gap-3">
+                  <button 
+                    onClick={() => setShowMobileFilters(false)}
+                    className="w-1/2 btn-secondary py-3 text-[10px] font-black tracking-widest uppercase text-center min-h-[44px] flex items-center justify-center"
+                  >
+                    Reset
+                  </button>
+                  <button 
+                    onClick={() => setShowMobileFilters(false)}
+                    className="w-1/2 btn-primary py-3 text-[10px] font-black tracking-widest uppercase text-center min-h-[44px] flex items-center justify-center"
+                  >
+                    Apply
+                  </button>
+               </div>
+            </div>
+         </div>
+      )}
     </div>
   );
 }

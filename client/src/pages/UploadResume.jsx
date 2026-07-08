@@ -136,11 +136,12 @@ export default function UploadResume() {
         title="Upload Resume & Get AI Feedback"
         description="Optimize your CV with instant AI matching. Upload your resume to get keyword analysis, skill gap scores, and direct job recommendations."
         keywords="upload resume, AI resume screening, candidate application, resume matching, CV optimization"
+        url="/upload-resume"
       />
       <div className="w-full max-w-lg mb-4 flex justify-start">
         <button 
           onClick={() => navigate(-1)}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white transition-colors group text-sm font-medium"
+          className="flex items-center gap-2 px-4 py-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white transition-colors group text-base font-medium min-h-[44px]"
         >
           <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -213,7 +214,7 @@ export default function UploadResume() {
                     <button
                       onClick={() => handleQuickApply(job._id, job.title)}
                       disabled={applyingTo === job._id || appliedJobIds.includes(job._id)}
-                      className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                      className={`px-5 py-3 rounded-lg text-base font-semibold transition-colors min-h-[44px] ${
                         appliedJobIds.includes(job._id)
                           ? 'bg-green-600/20 text-green-400 border border-green-500/30 cursor-default'
                           : 'bg-purple-600 hover:bg-purple-700 text-white disabled:opacity-50'
@@ -260,7 +261,7 @@ export default function UploadResume() {
               onChange={handleChange}
               required
               placeholder="John Doe"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
             />
           </div>
 
@@ -276,7 +277,7 @@ export default function UploadResume() {
               onChange={handleChange}
               required
               placeholder="john@example.com"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
             />
           </div>
 
@@ -292,7 +293,7 @@ export default function UploadResume() {
               onChange={handleChange}
               required
               placeholder="+91 9876543210"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
             />
           </div>
 
@@ -308,7 +309,7 @@ export default function UploadResume() {
               onChange={handleChange}
               required
               placeholder="e.g. Frontend Developer"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
             />
           </div>
 
@@ -322,7 +323,7 @@ export default function UploadResume() {
               accept=".pdf,.doc,.docx"
               onChange={handleFileChange}
               required
-              className="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer"
+              className="w-full text-base text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer"
             />
             <p className="text-xs text-gray-500 mt-1">
               Accepted: .pdf, .doc, .docx — Max 5MB
@@ -332,7 +333,7 @@ export default function UploadResume() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-lg transition-colors duration-200 text-sm"
+            className="w-full mt-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors duration-200 text-base min-h-[44px]"
           >
             {loading ? 'Submitting...' : 'Submit Application'}
           </button>

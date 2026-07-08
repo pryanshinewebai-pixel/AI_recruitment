@@ -16,18 +16,39 @@ import { GlowCard } from '../components/UI/spotlight-card';
 import SEO from '../components/SEO';
 
 export default function PrepareInterview() {
+  const coachSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "HireVision AI Coaching Engine",
+    "description": "Practice behavioral and technical interview questions with HireVision's real-time AI speech, keyword optimization, and confidence feedback.",
+    "provider": {
+      "@type": "Organization",
+      "name": "HireVision",
+      "url": "https://priyanshimodi.site"
+    },
+    "areaServed": "Worldwide",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.00",
+      "priceCurrency": "USD",
+      "category": "Free Tier"
+    }
+  };
+
   return (
-    <div className="pt-24 space-y-32">
+    <div className="pt-24 space-y-16 md:space-y-32">
       <SEO 
         title="AI Interview Preparation & Practice"
         description="Practice behavioral and technical interview questions with HireVision's AI Coaching Engine. Get real-time speech cadence, keyword optimization, and confidence feedback."
         keywords="interview preparation, mock interview, AI interviewer, behavioral questions, technical questions, speech feedback"
+        url="/prepare-interview"
+        schema={coachSchema}
       />
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[80vh] flex items-center justify-center py-24 px-6 overflow-hidden">
+      <section className="relative min-h-[80vh] flex items-center justify-center py-16 md:py-24 px-4 md:px-6 overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[var(--color-accent)]/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/4 animate-pulse"></div>
         
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center relative z-10">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 md:gap-20 items-center relative z-10">
           <div className="space-y-10 animate-fade-in-up">
             <div className="inline-flex items-center gap-3 px-4 py-2 rounded-xl glass-premium border-white/10 text-[var(--color-accent)] text-[10px] font-black uppercase tracking-[0.3em] shadow-sm">
               <Video className="w-4 h-4 animate-pulse" />
@@ -39,17 +60,17 @@ export default function PrepareInterview() {
             <p className="text-lg text-[var(--color-text-muted)] max-w-xl font-medium leading-relaxed opacity-80">
               Practice with a behavioral intelligence engine that mimics the tone and patterns of world-class interviewers from top tech ecosystems.
             </p>
-            <div className="flex flex-wrap gap-6 pt-4">
-              <button className="btn-primary px-10 py-4 flex items-center gap-3 text-xs font-black uppercase tracking-widest shadow-xl shadow-blue-500/20">
+            <div className="flex flex-wrap gap-4 pt-4">
+              <button className="btn-primary px-8 md:px-10 py-4 flex items-center gap-3 text-xs font-black uppercase tracking-widest shadow-xl shadow-blue-500/20 min-h-[44px]">
                 Start Mock Session <Play className="w-5 h-5 fill-current" />
               </button>
-              <button className="btn-secondary px-10 py-4 text-xs font-black uppercase tracking-widest border-[var(--color-border)] bg-[var(--color-surface-2)]">Watch Strategy</button>
+              <button className="btn-secondary px-8 md:px-10 py-4 text-xs font-black uppercase tracking-widest border-[var(--color-border)] bg-[var(--color-surface-2)] min-h-[44px]">Watch Strategy</button>
             </div>
           </div>
 
           <div className="relative group animate-fade-in-right">
             <div className="absolute -inset-8 bg-gradient-to-br from-[var(--color-accent)]/10 to-purple-500/10 opacity-60 blur-[80px] rounded-[64px]"></div>
-            <div className="relative glass-premium border-[var(--color-border)] rounded-[3rem] overflow-hidden shadow-2xl p-6 bg-[var(--color-surface-2)]/50 backdrop-blur-2xl">
+            <div className="relative glass-premium border-[var(--color-border)] rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl p-4 md:p-6 bg-[var(--color-surface-2)]/50 backdrop-blur-2xl">
               <div className="aspect-video bg-black/40 rounded-[2rem] relative overflow-hidden flex items-center justify-center border border-[var(--color-border)] shadow-inner">
                 <div className="absolute top-6 left-6 flex gap-3 z-10">
                   <div className="px-3 py-1.5 rounded-xl bg-red-500/10 text-red-500 text-[9px] font-black tracking-[0.2em] border border-red-500/20 uppercase flex items-center gap-2">
@@ -84,13 +105,13 @@ export default function PrepareInterview() {
       </section>
 
       {/* 2. PROBLEM SECTION */}
-      <section className="py-24 px-6 border-y border-[var(--color-border)] glass-premium">
+      <section className="py-16 md:py-24 px-4 md:px-6 border-y border-[var(--color-border)] glass-premium">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-24 space-y-6">
             <h2 className="text-3xl md:text-4xl font-display font-bold text-[var(--color-heading)] tracking-tight">Why standard prep <span className="text-red-500/80">fails</span></h2>
             <p className="text-[var(--color-text-muted)] text-lg font-medium italic opacity-80">The gap between practice and performance is where opportunity is lost.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-16">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-16">
             {[
               { icon: Zap, title: "Anxiety Threshold", desc: "Mental blocks under pressure cost high-stakes roles. We build psychological resilience through controlled simulation." },
               { icon: ShieldCheck, title: "Zero Data Loop", desc: "Standard practice provides no insights. Our engine analyzes 40+ biometric and semantic data points in real-time." },
@@ -112,7 +133,7 @@ export default function PrepareInterview() {
 
       {/* 3. CAPABILITIES */}
       <section className="py-32 px-6">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24 items-center">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 md:gap-24 items-center">
            <div className="grid md:grid-cols-2 gap-8 animate-fade-in">
               {[
                 { icon: MessageSquare, title: "Semantic Analysis", desc: "Deep detection of filler words and sentence structural integrity." },
@@ -163,16 +184,16 @@ export default function PrepareInterview() {
                    </div>
                  ))}
               </div>
-              <button className="btn-primary px-12 py-5 flex items-center gap-4 text-xs font-black uppercase tracking-widest shadow-xl shadow-blue-500/20 group">
-                 Initialize Coaching <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-              </button>
+               <button className="btn-primary px-8 md:px-12 py-4 md:py-5 flex items-center gap-4 text-xs font-black uppercase tracking-widest shadow-xl shadow-blue-500/20 group min-h-[44px]">
+                  Initialize Coaching <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
+               </button>
            </div>
         </div>
       </section>
 
       {/* 4. FINAL CTA SECTION */}
-      <section className="py-24 px-6 overflow-hidden">
-        <div className="max-w-4xl mx-auto glass-premium rounded-[4rem] p-20 text-center border-[var(--color-border)] shadow-2xl space-y-12 relative group">
+      <section className="py-16 md:py-24 px-4 md:px-6 overflow-hidden">
+        <div className="max-w-4xl mx-auto glass-premium rounded-[2rem] md:rounded-[4rem] p-8 md:p-20 text-center border-[var(--color-border)] shadow-2xl space-y-10 md:space-y-12 relative group">
            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-40 group-hover:opacity-60 transition-opacity"></div>
            <div className="absolute -top-24 -left-24 w-64 h-64 bg-[var(--color-accent)]/10 blur-[100px] rounded-full group-hover:scale-125 transition-transform duration-1000"></div>
            
@@ -180,13 +201,13 @@ export default function PrepareInterview() {
               <h2 className="text-3xl lg:text-5xl font-display font-bold text-[var(--color-heading)] leading-tight tracking-tight italic">
                  Ready to <span className="text-[var(--color-accent)]">Ace Everything?</span>
               </h2>
-              <p className="text-xl text-[var(--color-text-muted)] max-w-xl mx-auto font-medium italic opacity-70">
+              <p className="text-lg md:text-xl text-[var(--color-text-muted)] max-w-xl mx-auto font-medium italic opacity-70">
                  HireVision delivers the data and the confidence you need for the future of work.
               </p>
            </div>
            
            <div className="relative z-10 pt-6">
-              <button className="btn-primary px-14 py-6 text-sm font-black uppercase tracking-widest shadow-2xl shadow-blue-500/30 active:scale-95 transition-all">Start Free Synchronized Session</button>
+               <button className="btn-primary px-10 md:px-14 py-5 md:py-6 text-sm font-black uppercase tracking-widest shadow-2xl shadow-blue-500/30 active:scale-95 transition-all min-h-[44px]">Start Free Synchronized Session</button>
            </div>
         </div>
       </section>

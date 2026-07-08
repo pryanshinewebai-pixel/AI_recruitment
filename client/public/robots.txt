@@ -1,10 +1,11 @@
 User-agent: *
 Allow: /
-Allow: /jobs
-Allow: /prepare-interview
 Disallow: /dashboard
 Disallow: /admin
 Disallow: /sign-in
 Disallow: /sign-up
+Disallow: /role-selection
+Disallow: /upload-resume
 
-Sitemap: https://hirevision.com/sitemap.xml
+# Sitemap location
+Sitemap: https://priyanshimodi.site/sitemap.xml
