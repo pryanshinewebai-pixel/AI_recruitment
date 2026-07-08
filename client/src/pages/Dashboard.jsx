@@ -345,35 +345,56 @@ export default function Dashboard() {
       )}
 
       {/* MAIN CONTENT */}
-      <main className="flex-grow p-10 space-y-12 overflow-y-auto">
+      <main className="flex-grow p-4 sm:p-6 md:p-10 space-y-8 md:space-y-12 overflow-y-auto">
         {userRole === 'employer' ? (
           <EmployerDashboard activeView={activeView} setActiveView={setActiveView} />
         ) : (
           <>
             {/* PAGE HEADER */}
             <header className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-8">
-          <div className="space-y-2">
-            <h1 className="text-3xl font-display font-bold text-[var(--color-heading)] tracking-tight leading-tight">
-              {activeView === 'Overview' ? `Welcome back, ${user?.firstName || 'Hero'} 👋` : activeView}
-            </h1>
-            <p className="text-base text-[var(--color-text-muted)] font-medium italic opacity-80">
-              {activeView === 'Overview' ? 'Your AI career intelligence is synchronized and ready.' : `Real-time analytics for your ${activeView.toLowerCase()}.`}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-4 w-full xl:w-auto">
-            <button className="btn-secondary py-3 px-8 flex items-center gap-3 text-xs font-black uppercase tracking-widest bg-[var(--color-surface-2)] border-[var(--color-border)]">
-              <Filter className="w-4 h-4" /> Global Filters
-            </button>
-            <Link to="/upload-resume" className="btn-primary py-3 px-8 flex items-center gap-3 text-xs font-black uppercase tracking-widest shadow-xl shadow-blue-500/20 pr-10">
-              <Plus className="w-4 h-4" /> Upload Resume
-            </Link>
-          </div>
-        </header>
+              <div className="space-y-2">
+                <h1 className="text-3xl font-display font-bold text-[var(--color-heading)] tracking-tight leading-tight">
+                  {activeView === 'Overview' ? `Welcome back, ${user?.firstName || 'Hero'} 👋` : activeView}
+                </h1>
+                <p className="text-base text-[var(--color-text-muted)] font-medium italic opacity-80">
+                  {activeView === 'Overview' ? 'Your AI career intelligence is synchronized and ready.' : `Real-time analytics for your ${activeView.toLowerCase()}.`}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4 w-full xl:w-auto">
+                <button className="btn-secondary py-3 px-8 flex items-center gap-3 text-xs font-black uppercase tracking-widest bg-[var(--color-surface-2)] border-[var(--color-border)]">
+                  <Filter className="w-4 h-4" /> Global Filters
+                </button>
+                <Link to="/upload-resume" className="btn-primary py-3 px-8 flex items-center gap-3 text-xs font-black uppercase tracking-widest shadow-xl shadow-blue-500/20 pr-10">
+                  <Plus className="w-4 h-4" /> Upload Resume
+                </Link>
+              </div>
+            </header>
 
-        {activeView === 'Overview' && (
-          <div className="animate-fade-in space-y-12">
-            {/* METRIC STRIP */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Mobile Navigation Tabs */}
+            <div className="lg:hidden flex gap-2 overflow-x-auto pb-2 border-b border-[var(--color-border)] scrollbar-none">
+              {[
+                { label: "Overview" },
+                { label: "Jobs" },
+                { label: "Preparation" },
+                { label: "Applications" }
+              ].map((tab) => (
+                <button
+                  key={tab.label}
+                  onClick={() => setActiveView(tab.label)}
+                  className={`px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 shrink-0 min-h-[40px]
+                    ${activeView === tab.label 
+                      ? 'bg-[var(--color-accent)] text-white shadow-lg shadow-blue-500/20' 
+                      : 'bg-[var(--color-surface-2)] text-[var(--color-text-muted)] border border-[var(--color-border)]'}`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {activeView === 'Overview' && (
+              <div className="animate-fade-in space-y-12">
+                {/* METRIC STRIP */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
                 { label: "AI Matches", value: "12", trend: "+3 new roles", color: "text-[var(--color-accent)]" },
                 { label: "Active Pipeline", value: "45", trend: "8 pending review", color: "text-blue-500" },
@@ -505,19 +526,19 @@ export default function Dashboard() {
 
         {activeView === 'Jobs' && (
           <div className="space-y-12 animate-in fade-in slide-in-from-bottom-6 duration-700">
-             <div className="card-premium glass-premium p-6 flex flex-col md:flex-row gap-6 items-center shadow-2xl relative overflow-hidden">
+             <div className="card-premium glass-premium p-4 md:p-6 flex flex-col md:flex-row gap-6 items-center shadow-2xl relative overflow-hidden w-full">
                 <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-accent)]/5 to-transparent pointer-events-none"></div>
                 <div className="flex-grow relative w-full">
                    <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]" />
                    <input 
                      type="text" 
                      placeholder="Search specialized roles or companies..." 
-                     className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-2xl py-4 pl-14 pr-6 text-sm font-semibold text-[var(--color-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all placeholder:italic"
+                     className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-2xl py-4 pl-14 pr-6 text-base md:text-sm font-semibold text-[var(--color-heading)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all placeholder:italic"
                    />
                 </div>
-                <div className="flex gap-4 w-full md:w-auto">
-                   <button className="btn-secondary py-4 px-8 text-[10px] font-black uppercase tracking-widest whitespace-nowrap bg-[var(--color-surface-2)]">Priority Ranking</button>
-                   <button className="btn-primary py-4 px-10 text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-500/20 whitespace-nowrap">Find Now</button>
+                <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                   <button className="btn-secondary py-4 px-8 text-[10px] font-black uppercase tracking-widest whitespace-nowrap bg-[var(--color-surface-2)] w-full sm:w-auto min-h-[44px] flex items-center justify-center">Priority Ranking</button>
+                   <button className="btn-primary py-4 px-10 text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-500/20 whitespace-nowrap w-full sm:w-auto min-h-[44px] flex items-center justify-center">Find Now</button>
                 </div>
              </div>
 
@@ -581,7 +602,7 @@ export default function Dashboard() {
       {/* APPLY MODAL */}
       {showApplyModal && jobToApply && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg bg-[var(--color-bg)] rounded-[2rem] border border-[var(--color-border)] shadow-2xl p-8">
+          <div className="relative w-full max-w-lg bg-[var(--color-bg)] rounded-[2rem] border border-[var(--color-border)] shadow-2xl p-6 md:p-8">
             <button onClick={() => setShowApplyModal(false)} className="absolute top-6 right-6 w-8 h-8 flex items-center justify-center rounded-full bg-[var(--color-surface-2)] text-[var(--color-text-muted)] hover:bg-[var(--color-border)] transition-transform hover:scale-110">✕</button>
             
             <h2 className="text-2xl font-display font-black text-[var(--color-heading)] tracking-tight mb-2">Apply for {jobToApply.title}</h2>
@@ -590,24 +611,24 @@ export default function Dashboard() {
             <form onSubmit={handleApplySubmit} className="space-y-4">
               <div className="space-y-2">
                 <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Full Name</label>
-                <input required type="text" value={applyForm.name} onChange={(e) => setApplyForm({...applyForm, name: e.target.value})} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none" placeholder="John Doe" />
+                <input required type="text" value={applyForm.name} onChange={(e) => setApplyForm({...applyForm, name: e.target.value})} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none" placeholder="John Doe" />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Email Address</label>
-                <input required type="email" value={applyForm.email} onChange={(e) => setApplyForm({...applyForm, email: e.target.value})} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none" placeholder="john@example.com" />
+                <input required type="email" value={applyForm.email} onChange={(e) => setApplyForm({...applyForm, email: e.target.value})} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none" placeholder="john@example.com" />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Phone Number</label>
-                <input required type="tel" value={applyForm.phone} onChange={(e) => setApplyForm({...applyForm, phone: e.target.value})} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none" placeholder="+1 234 567 8900" />
+                <input required type="tel" value={applyForm.phone} onChange={(e) => setApplyForm({...applyForm, phone: e.target.value})} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none" placeholder="+1 234 567 8900" />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Resume File (PDF/DOCX)</label>
-                <input required type="file" accept=".pdf,.doc,.docx" onChange={(e) => setApplyFile(e.target.files[0])} className="w-full text-sm text-[var(--color-text-muted)] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:uppercase file:tracking-widest file:bg-[var(--color-surface-2)] file:text-[var(--color-heading)] hover:file:bg-[var(--color-border)] cursor-pointer" />
+                <input required type="file" accept=".pdf,.doc,.docx" onChange={(e) => setApplyFile(e.target.files[0])} className="w-full text-base text-[var(--color-text-muted)] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:uppercase file:tracking-widest file:bg-[var(--color-surface-2)] file:text-[var(--color-heading)] hover:file:bg-[var(--color-border)] cursor-pointer" />
               </div>
               
               <div className="pt-4 flex gap-4">
-                <button type="button" onClick={() => setShowApplyModal(false)} className="btn-secondary py-4 px-8 text-[10px] font-black uppercase tracking-widest w-1/3">Cancel</button>
-                <button type="submit" disabled={isApplying} className="btn-primary py-4 px-8 text-[10px] font-black uppercase tracking-widest w-2/3 shadow-xl disabled:opacity-50">
+                <button type="button" onClick={() => setShowApplyModal(false)} className="btn-secondary py-4 px-8 text-[10px] font-black uppercase tracking-widest w-1/3 min-h-[44px]">Cancel</button>
+                <button type="submit" disabled={isApplying} className="btn-primary py-4 px-8 text-[10px] font-black uppercase tracking-widest w-2/3 shadow-xl disabled:opacity-50 min-h-[44px]">
                   {isApplying ? 'Submitting...' : 'Submit Application'}
                 </button>
               </div>

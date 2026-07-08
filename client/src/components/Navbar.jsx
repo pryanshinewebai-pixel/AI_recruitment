@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { UserButton, SignedIn, SignedOut } from '@clerk/clerk-react';
+import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const isHomePage = location.pathname === '/';
 
@@ -27,6 +29,11 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Close mobile drawer on route change
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
 
   // Calculate dynamic values based on scroll progress
   const logoScale = 1 - scrollProgress * 0.25; // Shrinks from 1 to 0.75
@@ -94,39 +101,56 @@ export default function Navbar() {
 
           {/* Right Side */}
           <div className="flex items-center gap-6">
-            <SignedOut>
-              <div className="flex items-center gap-6">
-                <Link 
-                  to="/role-selection?action=signin" 
-                  className="text-xs uppercase tracking-widest font-light text-[#a3a3a3] hover:text-white transition-colors duration-300"
-                  style={{ 
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: scrolled ? '9px' : '10px',
-                    opacity: scrolled ? 0.8 : 1,
-                  }}
-                >
-                  Sign In
-                </Link>
-                <Link to="/role-selection?action=signup">
-                  <button 
-                    className="text-black bg-[#c8f135] rounded-full hover:bg-white hover:shadow-lg transition-all duration-300 font-normal uppercase tracking-widest"
+            {/* Desktop Actions */}
+            <div className="hidden md:flex items-center gap-6">
+              <SignedOut>
+                <div className="flex items-center gap-6">
+                  <Link 
+                    to="/role-selection?action=signin" 
+                    className="text-xs uppercase tracking-widest font-light text-[#a3a3a3] hover:text-white transition-colors duration-300"
                     style={{ 
                       fontFamily: "'Inter', sans-serif",
-                      padding: scrolled ? '6px 16px' : '8px 24px',
-                      fontSize: scrolled ? '9px' : '11px',
-                      transform: 'translateZ(0)',
-                      willChange: 'transform'
+                      fontSize: scrolled ? '9px' : '10px',
+                      opacity: scrolled ? 0.8 : 1,
                     }}
-                    onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05) translateZ(0)'}
-                    onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1) translateZ(0)'}
                   >
-                    Get Started
-                  </button>
-                </Link>
-              </div>
-            </SignedOut>
-            <SignedIn>
-              <div className="flex items-center gap-3">
+                    Sign In
+                  </Link>
+                  <Link to="/role-selection?action=signup">
+                    <button 
+                      className="text-black bg-[#c8f135] rounded-full hover:bg-white hover:shadow-lg transition-all duration-300 font-normal uppercase tracking-widest"
+                      style={{ 
+                        fontFamily: "'Inter', sans-serif",
+                        padding: scrolled ? '6px 16px' : '8px 24px',
+                        fontSize: scrolled ? '9px' : '11px',
+                        transform: 'translateZ(0)',
+                        willChange: 'transform'
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05) translateZ(0)'}
+                      onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1) translateZ(0)'}
+                    >
+                      Get Started
+                    </button>
+                  </Link>
+                </div>
+              </SignedOut>
+              <SignedIn>
+                <div className="flex items-center gap-3">
+                  <UserButton 
+                    appearance={{
+                      elements: {
+                        userButtonAvatarBox: "w-8 h-8 rounded-full border border-[#333333] transition-all duration-300",
+                        userButtonTrigger: "focus:shadow-none hover:opacity-80 transition-opacity duration-300"
+                      }
+                    }} 
+                  />
+                </div>
+              </SignedIn>
+            </div>
+
+            {/* Mobile Actions Container */}
+            <div className="flex md:hidden items-center gap-4">
+              <SignedIn>
                 <UserButton 
                   appearance={{
                     elements: {
@@ -135,9 +159,80 @@ export default function Navbar() {
                     }
                   }} 
                 />
-              </div>
-            </SignedIn>
+              </SignedIn>
+              
+              {/* Hamburger Button */}
+              <button 
+                onClick={() => setIsOpen(!isOpen)} 
+                className="text-white hover:text-[#c8f135] transition-colors p-2 z-50 relative focus:outline-none"
+                aria-label="Toggle menu"
+              >
+                {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer Overlay */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 md:hidden transition-opacity duration-300"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+
+      {/* Mobile Menu Drawer */}
+      <div 
+        className={`fixed inset-y-0 right-0 w-full max-w-[280px] bg-black/95 backdrop-blur-xl border-l border-[#333333] z-40 transform transition-transform duration-300 ease-in-out md:hidden shadow-2xl flex flex-col justify-between p-6 pt-24 ${
+          isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        <div className="flex flex-col gap-4">
+          <p className="text-[10px] font-black text-[#666666] uppercase tracking-[0.3em] border-b border-[#222222] pb-3 mb-2">Navigation</p>
+          {[
+            { label: 'Jobs', path: '/jobs' },
+            { label: 'AI Coach', path: '/prepare-interview' },
+            { label: 'Dashboard', path: '/dashboard' }
+          ].map((link) => (
+            <Link 
+              key={link.path} 
+              to={link.path} 
+              onClick={() => setIsOpen(false)}
+              className="text-xs uppercase tracking-widest font-semibold text-[#a3a3a3] hover:text-white transition-colors duration-300 py-3 min-h-[44px] flex items-center"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-4 border-t border-[#222222] pt-6">
+          <SignedOut>
+            <Link 
+              to="/role-selection?action=signin" 
+              onClick={() => setIsOpen(false)}
+              className="text-xs uppercase tracking-widest font-black text-[#a3a3a3] hover:text-white transition-colors duration-300 py-3 min-h-[44px] flex items-center justify-center border border-[#333333] rounded-2xl bg-white/5"
+            >
+              Sign In
+            </Link>
+            <Link to="/role-selection?action=signup" onClick={() => setIsOpen(false)}>
+              <button className="w-full text-black bg-[#c8f135] rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 font-bold uppercase tracking-widest py-3.5 min-h-[44px]">
+                Get Started
+              </button>
+            </Link>
+          </SignedOut>
+          <SignedIn>
+            <div className="flex items-center justify-between p-3 bg-[#111111] rounded-2xl border border-[#222222] min-h-[44px]">
+              <span className="text-[10px] uppercase font-black tracking-widest text-[#a3a3a3]">Clerk Profile</span>
+              <UserButton 
+                appearance={{
+                  elements: {
+                    userButtonAvatarBox: "w-8 h-8 rounded-full border border-[#333333]"
+                  }
+                }} 
+              />
+            </div>
+          </SignedIn>
         </div>
       </div>
 

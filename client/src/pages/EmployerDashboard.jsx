@@ -149,7 +149,7 @@ export default function EmployerDashboard({ activeView = 'Overview', setActiveVi
   return (
     <div className="flex flex-col flex-grow">
       {/* PAGE HEADER */}
-      <header className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-8 mb-12">
+      <header className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-8 mb-8 md:mb-12">
         <div className="space-y-2">
           <h1 className="text-3xl font-display font-bold text-[var(--color-heading)] tracking-tight leading-tight">
             {activeView === 'Overview' ? 'Employer Portal' : activeView === 'Jobs' ? 'Post Jobs' : activeView}
@@ -159,11 +159,48 @@ export default function EmployerDashboard({ activeView = 'Overview', setActiveVi
           </p>
         </div>
         <div className="flex flex-wrap gap-4 w-full xl:w-auto">
-          <button onClick={() => setShowPostJobModal(true)} className="btn-primary py-3 px-8 flex items-center gap-3 text-xs font-black uppercase tracking-widest shadow-xl shadow-blue-500/20 pr-10">
+          <button onClick={() => {
+            setIsEditing(false);
+            setEditingJobId(null);
+            setFormData({
+              title: '',
+              company: user?.firstName ? `${user.firstName}'s Company` : '',
+              companyWebsite: '',
+              location: '',
+              type: 'Full-time',
+              experienceLevel: 'Mid Level',
+              description: '',
+              requirements: '',
+              salaryRange: '',
+              isActive: true
+            });
+            setShowPostJobModal(true);
+          }} className="btn-primary py-3 px-8 flex items-center gap-3 text-xs font-black uppercase tracking-widest shadow-xl shadow-blue-500/20 pr-10 w-full xl:w-auto min-h-[44px] justify-center">
             <Plus className="w-4 h-4" /> Post New Job
           </button>
         </div>
       </header>
+
+      {/* Mobile Navigation Tabs */}
+      <div className="lg:hidden flex gap-2 overflow-x-auto pb-2 border-b border-[var(--color-border)] scrollbar-none mb-8">
+        {[
+          { label: "Overview" },
+          { label: "Jobs" },
+          { label: "Interviews" },
+          { label: "Candidates" }
+        ].map((tab) => (
+          <button
+            key={tab.label}
+            onClick={() => setActiveView(tab.label)}
+            className={`px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 shrink-0 min-h-[40px]
+              ${activeView === tab.label 
+                ? 'bg-[var(--color-accent)] text-white shadow-lg shadow-blue-500/20' 
+                : 'bg-[var(--color-surface-2)] text-[var(--color-text-muted)] border border-[var(--color-border)]'}`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
 
       {/* OVERVIEW CONTENT */}
       {activeView === 'Overview' && (
@@ -314,11 +351,11 @@ export default function EmployerDashboard({ activeView = 'Overview', setActiveVi
                   <div className="pt-4 border-t border-[var(--color-border)] flex justify-between items-center gap-2">
                     <button 
                       onClick={() => openResume(candidate.resumeUrl)}
-                      className="btn-secondary py-2 flex-1 text-[10px] uppercase font-bold"
+                      className="btn-secondary py-3 flex-1 text-[10px] uppercase font-black min-h-[44px] flex items-center justify-center"
                     >
                       See Resume
                     </button>
-                    <button className="btn-primary py-2 flex-1 text-[10px] uppercase font-bold">Shortlist</button>
+                    <button className="btn-primary py-3 flex-1 text-[10px] uppercase font-black min-h-[44px] flex items-center justify-center">Shortlist</button>
                   </div>
                 </div>
               ))}
@@ -346,7 +383,7 @@ export default function EmployerDashboard({ activeView = 'Overview', setActiveVi
       {/* POST JOB MODAL */}
       {showPostJobModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="relative w-full max-w-2xl bg-[var(--color-bg)] rounded-[2rem] border border-[var(--color-border)] shadow-2xl max-h-[90vh] overflow-y-auto overflow-x-hidden p-8">
+          <div className="relative w-full max-w-2xl bg-[var(--color-bg)] rounded-[2rem] border border-[var(--color-border)] shadow-2xl max-h-[90vh] overflow-y-auto overflow-x-hidden p-6 md:p-8">
             <button 
               onClick={() => {
                 setShowPostJobModal(false);
@@ -377,19 +414,19 @@ export default function EmployerDashboard({ activeView = 'Overview', setActiveVi
               <div className="grid grid-cols-2 gap-6">
                 <div className="col-span-2 md:col-span-1 space-y-2">
                   <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Job Title</label>
-                  <input required name="title" value={formData.title} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none" placeholder="e.g. Senior Frontend Engineer" />
+                  <input required name="title" value={formData.title} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none" placeholder="e.g. Senior Frontend Engineer" />
                 </div>
                 <div className="col-span-2 md:col-span-1 space-y-2">
                   <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Company Name</label>
-                  <input required name="company" value={formData.company} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none" />
+                  <input required name="company" value={formData.company} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none" />
                 </div>
                 <div className="col-span-2 md:col-span-1 space-y-2">
                   <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Location</label>
-                  <input required name="location" value={formData.location} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none" placeholder="e.g. Remote, New York, NY" />
+                  <input required name="location" value={formData.location} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none" placeholder="e.g. Remote, New York, NY" />
                 </div>
                 <div className="col-span-2 md:col-span-1 space-y-2">
                   <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Job Type</label>
-                  <select name="type" value={formData.type} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none">
+                  <select name="type" value={formData.type} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none">
                     <option>Full-time</option>
                     <option>Part-time</option>
                     <option>Contract</option>
@@ -398,7 +435,7 @@ export default function EmployerDashboard({ activeView = 'Overview', setActiveVi
                 </div>
                 <div className="col-span-2 md:col-span-1 space-y-2">
                   <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Experience Level</label>
-                  <select name="experienceLevel" value={formData.experienceLevel} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none">
+                  <select name="experienceLevel" value={formData.experienceLevel} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none">
                     <option>Entry Level</option>
                     <option>Mid Level</option>
                     <option>Senior</option>
@@ -407,13 +444,13 @@ export default function EmployerDashboard({ activeView = 'Overview', setActiveVi
                 </div>
                 <div className="col-span-2 md:col-span-1 space-y-2">
                   <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Salary Range</label>
-                  <input name="salaryRange" value={formData.salaryRange} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none" placeholder="e.g. $100k - $120k" />
+                  <input name="salaryRange" value={formData.salaryRange} onChange={handleChange} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none" placeholder="e.g. $100k - $120k" />
                 </div>
                 
                 {isEditing && (
                   <div className="col-span-2 space-y-2">
                     <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Job Status</label>
-                    <select name="isActive" value={formData.isActive} onChange={(e) => setFormData({...formData, isActive: e.target.value === 'true'})} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none">
+                    <select name="isActive" value={formData.isActive} onChange={(e) => setFormData({...formData, isActive: e.target.value === 'true'})} className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none">
                       <option value="true">Active (Open for applications)</option>
                       <option value="false">Closed (Hidden from jobs list)</option>
                     </select>
@@ -421,17 +458,17 @@ export default function EmployerDashboard({ activeView = 'Overview', setActiveVi
                 )}
                 <div className="col-span-2 space-y-2">
                   <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Job Description</label>
-                  <textarea required name="description" value={formData.description} onChange={handleChange} rows="4" className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none" placeholder="Describe the role and responsibilities..."></textarea>
+                  <textarea required name="description" value={formData.description} onChange={handleChange} rows="4" className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none" placeholder="Describe the role and responsibilities..."></textarea>
                 </div>
                 <div className="col-span-2 space-y-2">
                   <label className="text-[10px] uppercase font-black tracking-widest text-[var(--color-text-muted)]">Requirements (One per line)</label>
-                  <textarea name="requirements" value={formData.requirements} onChange={handleChange} rows="4" className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm focus:border-[var(--color-accent)] focus:outline-none" placeholder="3+ years of React experience&#10;Strong understanding of CSS..."></textarea>
+                  <textarea name="requirements" value={formData.requirements} onChange={handleChange} rows="4" className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-base focus:border-[var(--color-accent)] focus:outline-none" placeholder="3+ years of React experience&#10;Strong understanding of CSS..."></textarea>
                 </div>
               </div>
               
               <div className="pt-4 flex gap-4">
-                <button type="button" onClick={() => setShowPostJobModal(false)} className="btn-secondary py-4 px-8 text-[10px] font-black uppercase tracking-widest w-1/3">Cancel</button>
-                <button type="submit" className="btn-primary py-4 px-8 text-[10px] font-black uppercase tracking-widest w-2/3 shadow-xl">Post Job</button>
+                <button type="button" onClick={() => setShowPostJobModal(false)} className="btn-secondary py-4 px-8 text-[10px] font-black uppercase tracking-widest w-1/3 min-h-[44px] flex items-center justify-center">Cancel</button>
+                <button type="submit" className="btn-primary py-4 px-8 text-[10px] font-black uppercase tracking-widest w-2/3 shadow-xl min-h-[44px] flex items-center justify-center">Post Job</button>
               </div>
             </form>
           </div>

@@ -54,18 +54,18 @@ function InterviewModal({ resume, onClose, onConfirm }) {
             <label className="block text-xs font-medium text-gray-400 mb-1">Interview Date</label>
             <input type="date" name="interviewDate" value={form.interviewDate}
               onChange={handleChange} min={new Date().toISOString().split('T')[0]}
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-400 mb-1">Interview Time</label>
             <input type="time" name="interviewTime" value={form.interviewTime}
               onChange={handleChange}
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-400 mb-1">Interview Mode</label>
             <select name="interviewMode" value={form.interviewMode} onChange={handleChange}
-              className="w-full bg-[#0f172a] border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full bg-[#0f172a] border border-white/10 rounded-lg px-3 py-2 text-white text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="Online">Online</option>
               <option value="In-Person">In-Person</option>
             </select>
@@ -76,16 +76,16 @@ function InterviewModal({ resume, onClose, onConfirm }) {
             </label>
             <input type="url" name="meetingLink" value={form.meetingLink} onChange={handleChange}
               placeholder="https://meet.google.com/..."
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
         <div className="flex gap-3 mt-6">
           <button onClick={onClose}
-            className="flex-1 py-2.5 rounded-lg border border-white/10 text-gray-400 hover:bg-white/5 text-sm font-medium transition-colors">
+            className="flex-1 py-3 rounded-lg border border-white/10 text-gray-400 hover:bg-white/5 text-base font-medium transition-colors min-h-[44px]">
             Cancel
           </button>
           <button onClick={handleConfirm} disabled={loading}
-            className="flex-1 py-2.5 rounded-lg bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white text-sm font-semibold transition-colors">
+            className="flex-1 py-3 rounded-lg bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white text-base font-semibold transition-colors min-h-[44px]">
             {loading ? 'Sending...' : 'Confirm & Send Email'}
           </button>
         </div>
@@ -226,41 +226,41 @@ function AddJobSection() {
             <label className="block text-xs font-medium text-gray-400 mb-1">Job Title *</label>
             <input type="text" name="title" value={form.title} onChange={handleChange} required
               placeholder="e.g. Frontend Developer"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-3 text-white placeholder-gray-600 text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           {/* Company */}
           <div>
             <label className="block text-xs font-medium text-gray-400 mb-1">Company *</label>
             <input type="text" name="company" value={form.company} onChange={handleChange} required
               placeholder="e.g. TechCorp Inc."
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-3 text-white placeholder-gray-600 text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           {/* About Company / Website */}
           <div>
             <label className="block text-xs font-medium text-gray-400 mb-1">About Company (Website Link)</label>
             <input type="url" name="companyWebsite" value={form.companyWebsite} onChange={handleChange}
               placeholder="https://company.com"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-3 text-white placeholder-gray-600 text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           {/* Location */}
           <div>
             <label className="block text-xs font-medium text-gray-400 mb-1">Location *</label>
             <input type="text" name="location" value={form.location} onChange={handleChange} required
               placeholder="e.g. Remote / Bangalore"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-3 text-white placeholder-gray-600 text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           {/* Salary Range */}
           <div>
             <label className="block text-xs font-medium text-gray-400 mb-1">Salary Range</label>
             <input type="text" name="salaryRange" value={form.salaryRange} onChange={handleChange}
               placeholder="e.g. ₹8L – ₹15L / year"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-3 text-white placeholder-gray-600 text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           {/* Job Type */}
           <div>
             <label className="block text-xs font-medium text-gray-400 mb-1">Job Type *</label>
             <select name="type" value={form.type} onChange={handleChange}
-              className="w-full bg-[#0f172a] border border-white/10 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full bg-[#0f172a] border border-white/10 rounded-lg px-3 py-3 text-white text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
               {JOB_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
@@ -268,7 +268,7 @@ function AddJobSection() {
           <div>
             <label className="block text-xs font-medium text-gray-400 mb-1">Experience Level *</label>
             <select name="experienceLevel" value={form.experienceLevel} onChange={handleChange}
-              className="w-full bg-[#0f172a] border border-white/10 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full bg-[#0f172a] border border-white/10 rounded-lg px-3 py-3 text-white text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
               {EXP_LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
             </select>
           </div>
@@ -277,7 +277,7 @@ function AddJobSection() {
             <label className="block text-xs font-medium text-gray-400 mb-1">Description *</label>
             <textarea name="description" value={form.description} onChange={handleChange} required rows={4}
               placeholder="Describe the role, responsibilities, and what success looks like..."
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-3 text-white placeholder-gray-600 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
           </div>
           {/* Requirements — full width */}
           <div className="md:col-span-2">
@@ -286,17 +286,17 @@ function AddJobSection() {
             </label>
             <input type="text" name="requirements" value={form.requirements} onChange={handleChange}
               placeholder="e.g. React, Node.js, MongoDB, REST APIs"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-3 text-white placeholder-gray-600 text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           {/* Submit */}
           <div className="md:col-span-2 flex gap-3 mt-2">
             <button type="submit" disabled={submitting}
-              className="flex-1 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors">
+              className="flex-1 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-base font-semibold transition-colors min-h-[44px]">
               {submitting ? (editingJobId ? 'Updating...' : 'Posting...') : (editingJobId ? 'Update Job' : 'Post Job')}
             </button>
             {editingJobId && (
               <button type="button" onClick={handleCancelEdit} disabled={submitting}
-                className="flex-1 py-2.5 rounded-lg border border-white/10 text-gray-400 hover:bg-white/5 text-sm font-medium transition-colors">
+                className="flex-1 py-3 rounded-lg border border-white/10 text-gray-400 hover:bg-white/5 text-base font-medium transition-colors min-h-[44px]">
                 Cancel
               </button>
             )}
@@ -512,7 +512,7 @@ export default function AdminDashboard() {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-5 py-2.5 text-sm font-medium rounded-t-lg transition-colors border-b-2 -mb-px
+            className={`px-5 py-3 text-base font-medium rounded-t-lg transition-colors border-b-2 -mb-px min-h-[44px]
               ${activeTab === tab.id
                 ? 'border-blue-500 text-blue-400 bg-blue-500/10'
                 : 'border-transparent text-gray-500 hover:text-gray-300 hover:bg-white/5'

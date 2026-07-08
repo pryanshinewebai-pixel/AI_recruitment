@@ -95,7 +95,7 @@ const testimonials = [
 const contactDetails = [
   {
     label: 'Email',
-    value: 'hello@hirevision.com',
+    value: 'hello@priyanshimodi.site',
     copy: 'For platform questions and hiring workflow help.',
     icon: Mail,
   },
@@ -803,15 +803,17 @@ export default function ModernLandingPage() {
     return <Navigate to="/dashboard" replace />;
   }
 
+  const SITE_URL = 'https://priyanshimodi.site';
+
   const mainSchema = [
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "HireVision",
-      "url": typeof window !== 'undefined' ? window.location.origin : 'https://hirevision.com',
+      "url": SITE_URL,
       "potentialAction": {
         "@type": "SearchAction",
-        "target": `${typeof window !== 'undefined' ? window.location.origin : 'https://hirevision.com'}/jobs?q={search_term_string}`,
+        "target": `${SITE_URL}/jobs?q={search_term_string}`,
         "query-input": "required name=search_term_string"
       }
     },
@@ -819,17 +821,28 @@ export default function ModernLandingPage() {
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "HireVision",
-      "url": typeof window !== 'undefined' ? window.location.origin : 'https://hirevision.com',
-      "logo": `${typeof window !== 'undefined' ? window.location.origin : 'https://hirevision.com'}/logo.png`,
-      "description": "HireVision is an AI-powered recruitment platform designed to help teams review resumes, match scores, and move candidates through structured hiring workflows."
+      "url": SITE_URL,
+      "logo": `${SITE_URL}/logo.png`,
+      "description": "HireVision is an AI-powered recruitment platform designed to help teams review resumes, match scores, and move candidates through structured hiring workflows.",
+      "foundingDate": "2024",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "hello@priyanshimodi.site"
+      },
+      "sameAs": [
+        "https://twitter.com/priyanshimodi",
+        "https://linkedin.com/company/hirevision"
+      ]
     }
   ];
 
   return (
     <main className="min-h-screen bg-white text-zinc-950">
       <SEO 
-        title="Hiring Made Simple | AI Recruitment Platform"
+        title="Find Top Talent in Minutes | AI Recruitment Platform"
         description="Manage job applications, screen resumes, and move candidates through interviews with HireVision, the premier AI-powered recruitment and hiring board platform."
+        url="/"
         schema={mainSchema}
       />
       <section
@@ -859,10 +872,10 @@ export default function ModernLandingPage() {
           </p>
 
           <h1
-            className="mx-auto max-w-6xl text-6xl font-normal uppercase leading-[0.95] text-white sm:text-8xl lg:text-[8.5rem]"
+            className="mx-auto max-w-6xl text-4xl sm:text-7xl lg:text-[8.5rem] font-normal uppercase leading-[0.95] text-white"
             style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
           >
-            Hiring Made Simple
+            Find Top Talent in Minutes
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-white/85">
@@ -870,16 +883,16 @@ export default function ModernLandingPage() {
             interviews from one clean dashboard.
           </p>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-sm mx-auto px-6 sm:px-0">
             <Link
               to="/role-selection?action=signup"
-              className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-base font-semibold text-zinc-950 transition hover:bg-zinc-200"
+              className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-base font-semibold text-zinc-950 transition hover:bg-zinc-200 w-full sm:w-auto min-h-[44px]"
             >
               Get started
             </Link>
             <Link
               to="/jobs"
-              className="inline-flex items-center justify-center rounded-full border border-white/70 px-8 py-4 text-base font-semibold text-white transition hover:bg-white hover:text-zinc-950"
+              className="inline-flex items-center justify-center rounded-full border border-white/70 px-8 py-4 text-base font-semibold text-white transition hover:bg-white hover:text-zinc-950 w-full sm:w-auto min-h-[44px]"
             >
               View jobs
             </Link>
@@ -1251,7 +1264,7 @@ export default function ModernLandingPage() {
                     <input
                       type="text"
                       placeholder="Your name"
-                      className="mt-2 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-4 text-zinc-950 outline-none transition duration-300 placeholder:text-zinc-400 focus:border-zinc-950 focus:bg-white focus:shadow-lg focus:shadow-zinc-200"
+                      className="mt-2 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-4 text-zinc-950 text-base outline-none transition duration-300 placeholder:text-zinc-400 focus:border-zinc-950 focus:bg-white focus:shadow-lg focus:shadow-zinc-200"
                     />
                   </label>
                   <label className="group block">
@@ -1259,14 +1272,14 @@ export default function ModernLandingPage() {
                     <input
                       type="email"
                       placeholder="you@company.com"
-                      className="mt-2 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-4 text-zinc-950 outline-none transition duration-300 placeholder:text-zinc-400 focus:border-zinc-950 focus:bg-white focus:shadow-lg focus:shadow-zinc-200"
+                      className="mt-2 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-4 text-zinc-950 text-base outline-none transition duration-300 placeholder:text-zinc-400 focus:border-zinc-950 focus:bg-white focus:shadow-lg focus:shadow-zinc-200"
                     />
                   </label>
                 </div>
 
                 <label className="block">
                   <span className="text-sm font-semibold text-zinc-700">Hiring goal</span>
-                  <select className="mt-2 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-4 text-zinc-950 outline-none transition duration-300 focus:border-zinc-950 focus:bg-white focus:shadow-lg focus:shadow-zinc-200">
+                  <select className="mt-2 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-4 text-zinc-950 text-base outline-none transition duration-300 focus:border-zinc-950 focus:bg-white focus:shadow-lg focus:shadow-zinc-200">
                     <option>Screen resumes faster</option>
                     <option>Manage employer hiring</option>
                     <option>Improve interview scheduling</option>
@@ -1279,13 +1292,13 @@ export default function ModernLandingPage() {
                   <textarea
                     rows="5"
                     placeholder="Tell us about your team, roles, and hiring process..."
-                    className="mt-2 w-full resize-none rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-4 text-zinc-950 outline-none transition duration-300 placeholder:text-zinc-400 focus:border-zinc-950 focus:bg-white focus:shadow-lg focus:shadow-zinc-200"
+                    className="mt-2 w-full resize-none rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-4 text-zinc-950 text-base outline-none transition duration-300 placeholder:text-zinc-400 focus:border-zinc-950 focus:bg-white focus:shadow-lg focus:shadow-zinc-200"
                   />
                 </label>
 
                 <button
                   type="button"
-                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-zinc-950 px-8 py-4 text-base font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#c8f135] hover:text-zinc-950 hover:shadow-2xl hover:shadow-lime-300/30"
+                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-zinc-950 px-8 py-4 text-base font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#c8f135] hover:text-zinc-950 hover:shadow-2xl hover:shadow-lime-300/30 w-full sm:w-auto min-h-[44px]"
                 >
                   Send message
                   <Send size={18} className="transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
